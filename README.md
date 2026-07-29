@@ -544,5 +544,143 @@ public String calculateTotalProgress(Mentee[] mentees) {
 
 ---
 
+## Технологический стек проекта
+
+### Языки и платформы
+- Java 25 LTS — основной язык
+- Gradle (через Gradle Wrapper) — система сборки
+
+### Инструменты качества кода
+- Checkstyle — статический анализ стиля (config/checkstyle/checkstyle.xml, ./gradlew checkstyleMain)
+- JUnit 5 — тесты (./gradlew test)
+
+### CI/CD
+- GitHub Actions — Checkstyle и тесты на каждый коммит (.github/workflows/)
+
+### Правила кода
+- Стиль: Google Java Style (через Checkstyle)
+- Коммиты: Conventional Commits (feat:, fix:, docs:)
+- Ветки: feature/DVT-X, master — основная; PR обязателен для слияния
+
+---
+
+## Личный глоссарий терминов Dev Tools
+
+### Категория: Java-экосистема
+
+#### JDK — Java Development Kit
+**Определение:** Development environment for building Java applications; includes javac, jar, javadoc.
+**Контекст использования:** Нужен для компиляции кода в байт-код и сборки проекта.
+**Пример:** java -version проверяет версию; в IDEA Project SDK указывает на установленный JDK.
+**Источник:** https://docs.oracle.com/en/java/javase/
+
+#### JRE — Java Runtime Environment
+**Определение:** Provides libraries, Java Virtual Machine, and other components to run applets and applications written in Java programming language.
+**Контекст использования:** Используется для запуска готовых Java-приложений без необходимости компиляции.
+**Пример:** java -jar myapp.jar запускает приложение с использованием JRE.
+**Источник:** https://docs.oracle.com/en/java/javase/
+
+#### JVM — Java Virtual Machine
+**Определение:** An abstract computing machine that enables a computer to run a Java program by executing Java bytecode.
+**Контекст использования:** Обеспечивает кроссплатформенность — байт-код запускается на любой системе с JVM.
+**Пример:** Байт-код .class файлов исполняется JVM; JVM входит в состав JDK и JRE.
+**Источник:** https://docs.oracle.com/en/java/javase/
+
+### Категория: Инструменты разработки
+
+#### IDE — Integrated Development Environment
+**Определение:** Software application that provides comprehensive facilities to computer programmers for software development.
+**Контекст использования:** Среда для написания кода, отладки, сборки, рефакторинга.
+**Пример:** IntelliJ IDEA, Eclipse, VS Code.
+**Источник:** https://www.jetbrains.com/help/idea/
+
+#### SDK — Software Development Kit
+**Определение:** A collection of software development tools in one installable package.
+**Контекст использования:** Набор инструментов для разработки под конкретную платформу (Java SDK, Android SDK).
+**Пример:** Java SDK включает JDK, документацию, примеры кода.
+**Источник:** https://docs.oracle.com/en/java/javase/
+
+#### Gradle Wrapper — Gradle Wrapper
+**Определение:** A script that invokes a declared version of Gradle, downloading it if necessary.
+**Контекст использования:** Обеспечивает согласованную версию Gradle для всех разработчиков и CI.
+**Пример:** ./gradlew build — запускает сборку с указанной версией Gradle.
+**Источник:** https://docs.gradle.org/current/userguide/gradle_wrapper.html
+
+#### Build Tool — Build Tool
+**Определение:** A tool that automates the process of compiling source code, running tests, and packaging applications.
+**Контекст использования:** Управляет жизненным циклом проекта: компиляция, тесты, упаковка.
+**Пример:** Gradle, Maven, Ant.
+**Источник:** https://docs.gradle.org/
+
+#### Checkstyle — Checkstyle
+**Определение:** A development tool to help programmers write Java code that adheres to a coding standard.
+**Контекст использования:** Автоматическая проверка стиля кода (Google Java Style, Sun Style).
+**Пример:** ./gradlew checkstyleMain проверяет код в папке src/main/java.
+**Источник:** https://checkstyle.org/
+
+#### Debug — Debug
+**Определение:** Process of identifying and removing errors from computer hardware or software.
+**Контекст использования:** Поиск ошибок в коде с помощью отладчика (breakpoints, step over, evaluate expressions).
+**Пример:** Установить Breakpoint в строке кода и запустить Debug в IntelliJ IDEA.
+**Источник:** https://www.jetbrains.com/help/idea/debugging-code.html
+
+### Категория: Процессы и практики
+
+#### Repository — Repository
+**Определение:** A directory or storage space where your projects live; can be local or remote.
+**Контекст использования:** Хранилище кода с историей изменений (Git repository).
+**Пример:** git init создаёт локальный Repository; на GitHub создаётся удалённый Repository.
+**Источник:** https://git-scm.com/docs
+
+#### Commit — Commit
+**Определение:** A record of changes made to a repository, with a unique hash and message.
+**Контекст использования:** Сохранение изменений в локальном репозитории с описанием изменений.
+**Пример:** git commit -m "feat: add glossary" создаёт Commit с сообщением.
+**Источник:** https://git-scm.com/docs/git-commit
+
+#### Branch — Branch
+**Определение:** A parallel version of a repository; allows development without affecting the main codebase.
+**Контекст использования:** Разработка новых фич в изолированной среде.
+**Пример:** git checkout -b feature/DVT-12 создаёт новую Branch.
+**Источник:** https://git-scm.com/docs/git-branch
+
+#### Pull Request — Pull Request
+**Определение:** A request to merge changes from one branch into another, with review and discussion.
+**Контекст использования:** Код-ревью перед слиянием изменений в основную ветку.
+**Пример:** Открыть PR из feature/DVT-12 в master на GitHub.
+**Источник:** https://docs.github.com/en/pull-requests
+
+#### Code Review — Code Review
+**Определение:** Systematic examination of computer source code to find and fix mistakes.
+**Контекст использования:** Проверка кода другими разработчиками до слияния.
+**Пример:** После открытия PR, ревьювер проверяет код, оставляет комментарии.
+**Источник:** https://docs.github.com/en/pull-requests
+
+#### CI/CD — Continuous Integration / Continuous Deployment
+**Определение:** Practice of automatically building, testing, and deploying code changes.
+**Контекст использования:** Автоматизация сборки и проверки качества кода при каждом коммите.
+**Пример:** GitHub Actions запускает checkstyle и test после push в любой Branch.
+**Источник:** https://docs.github.com/en/actions
+
+---
+
+## Вопросы по сложным терминам
+
+### Вопрос 1: JDK vs JRE vs JVM
+**Задача:** Чётко разграничить эти три термина и понять, когда какой нужен.
+**Контекст:** При настройке проекта и CI возникают ошибки, если указана неправильная версия или тип установки Java.
+**Ограничения:** Нужно использовать только официальную документацию Oracle.
+**Ожидаемый результат:** Понимание, что JDK = JRE + инструменты разработки, а JVM — движок внутри них.
+**Критерии успеха:** Могу объяснить разницу в 1 предложении и выбрать правильную версию для проекта.
+
+### Вопрос 2: Pull Request vs Merge
+**Задача:** Понять механизм PR и чем он отличается от простого слияния веток.
+**Контекст:** В команде используют PR для code review, но механика процесса неочевидна.
+**Ограничения:** Без погружения в GUI GitHub, только документация.
+**Ожидаемый результат:** Чёткое понимание, что PR — это не операция, а процесс (review, CI, обсуждение).
+**Критерии успеха:** Могу объяснить, что Merge — команда, а PR — workflow вокруг неё.
+
+---
+
 ## Ссылка на урок
-[DVT-11: Информационный поиск и AI-инструменты разработчика](https://mentee-power.xl.ru/learn/VfLjlr8sOEKBKlLPMi45Xg/theory)
+[DVT-12: Личный глоссарий терминов — фундамент профессионального языка](https://mentee-power.xl.ru/learn/aIXoWau-9kaOtqwt_UuwJQ/tasks)
