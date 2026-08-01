@@ -5,16 +5,23 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import java.io.ByteArrayOutputStream;
 import java.io.PrintStream;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 @DisplayName("Тестирование ProgressTracker")
 class ProgressLoopTest {
 
+    private ProgressTracker tracker;
+
+    @BeforeEach
+    void setUp() {
+        tracker = new ProgressTracker();
+    }
+
     @Test
     @DisplayName("Суммарный прогресс для нескольких mentee с разным прогрессом")
     void shouldCalculateTotalProgress_whenMultipleMentees() {
-        ProgressTracker tracker = new ProgressTracker();
         Mentee[] mentees = {
                 new Mentee("Иван", "Москва", "Backend разработка", 5, 12),
                 new Mentee("Мария", "Санкт-Петербург", "Fullstack", 8, 12),
@@ -31,7 +38,6 @@ class ProgressLoopTest {
     @Test
     @DisplayName("Все mentee завершили курс — осталось 0")
     void shouldCalculateTotalProgress_whenAllMenteesCompleted() {
-        ProgressTracker tracker = new ProgressTracker();
         Mentee[] mentees = {
                 new Mentee("Иван", "Москва", "Backend", 12, 12),
                 new Mentee("Мария", "СПб", "Fullstack", 12, 12)
@@ -63,7 +69,6 @@ class ProgressLoopTest {
     @Test
     @DisplayName("Пустой массив mentee — возвращает корректное сообщение")
     void shouldHandleEmptyMenteeArray() {
-        ProgressTracker tracker = new ProgressTracker();
         Mentee[] emptyArray = {};
 
         String result = tracker.calculateTotalProgress(emptyArray);
@@ -76,7 +81,6 @@ class ProgressLoopTest {
     @Test
     @DisplayName("Null — выбрасывает IllegalArgumentException")
     void shouldThrowException() {
-        ProgressTracker tracker = new ProgressTracker();
         assertThatThrownBy(() -> tracker.calculateTotalProgress(null))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessageContaining("Массив mentees не может быть null");
