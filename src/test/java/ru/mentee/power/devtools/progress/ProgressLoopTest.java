@@ -28,6 +28,8 @@ class ProgressLoopTest {
                 new Mentee("Пётр", "Казань", "Java Backend", 12, 12)
         };
 
+        assertThat(mentees).extracting(Mentee::name).containsExactly("Иван", "Мария", "Пётр");
+
         String result = tracker.calculateTotalProgress(mentees);
 
         assertThat(result)
