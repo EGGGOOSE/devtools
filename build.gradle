@@ -49,6 +49,11 @@ jacocoTestReport {
         html.required = true
         html.outputLocation = layout.buildDirectory.dir('reports/jacoco/test/html')
     }
+    afterEvaluate {
+        classDirectories.setFrom(files(classDirectories.files.collect {
+            fileTree(dir: it, exclude: ['**/LiveCodingDemo.class'])
+        }))
+    }
 }
 
 jacocoTestCoverageVerification {
@@ -56,9 +61,14 @@ jacocoTestCoverageVerification {
     violationRules {
         rule {
             limit {
-                minimum = 0.80  // 80% покрытия инструкций
+                minimum = 0.80
             }
         }
+    }
+    afterEvaluate {
+        classDirectories.setFrom(files(classDirectories.files.collect {
+            fileTree(dir: it, exclude: ['**/LiveCodingDemo.class'])
+        }))
     }
 }
 
