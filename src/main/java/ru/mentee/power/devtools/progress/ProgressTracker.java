@@ -33,4 +33,20 @@ public class ProgressTracker {
                 new Mentee("Пётр", "Казань", "Java Backend", 12, 12)
         });
     }
+
+    /**
+     * Средний процент прохождения по всем mentee.
+     *
+     * @throws IllegalArgumentException если массив пуст
+     */
+    public double averageProgressPercent(Mentee[] mentees) {
+        if (mentees.length == 0) {
+            throw new IllegalArgumentException("Пустой список mentee");
+        }
+        double sum = 0;
+        for(Mentee mentee : mentees) {
+            sum += mentee.completedLessons()*100.0 / mentee.totalLessons();
+        }
+        return sum / mentees.length;
+    }
 }
