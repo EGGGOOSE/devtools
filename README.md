@@ -682,5 +682,19 @@ public String calculateTotalProgress(Mentee[] mentees) {
 
 ---
 
+### Как называются тесты в этом проекте
+Тесты именуются по схеме shouldРезультат_whenУсловие. Например: shouldThrowException_whenMenteeListIsEmpty
+
+Это не формальность — если тест падает в CI, читаешь ИМЯ метода, а не тело:
+- `shouldThrow_whenListIsEmpty` → сразу понятно, что именно сломалось
+- Плохое имя (`test1`, `testMentee`) → приходится открывать код
+
+**Примеры из проекта:**
+- `shouldFormatSummary_whenProgressCreated` — проверяет форматирование
+- `shouldCalculateTotalProgress_whenMultipleMentees` — проверяет расчёт
+- `shouldThrowException_whenMenteeListIsEmpty` — проверяет исключение
+
+---
+
 ## Ссылка на урок
-[DVT-12: Личный глоссарий терминов — фундамент профессионального языка](https://mentee-power.xl.ru/learn/aIXoWau-9kaOtqwt_UuwJQ/tasks)
+[DVT-13 — Пишем тесты: AssertJ и сильные ассерты](https://mentee-power.xl.ru/learn/adDDaGI30U2i4Gy8lgItZg/tasks)
