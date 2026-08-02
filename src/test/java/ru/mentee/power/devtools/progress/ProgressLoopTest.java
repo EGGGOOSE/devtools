@@ -2,6 +2,7 @@ package ru.mentee.power.devtools.progress;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.assertj.core.data.Offset.offset;
 
 import java.io.ByteArrayOutputStream;
 import java.io.PrintStream;
@@ -86,5 +87,44 @@ class ProgressLoopTest {
         assertThatThrownBy(() -> tracker.calculateTotalProgress(null))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessageContaining("Массив mentees не может быть null");
+    }
+
+    @Test
+    void shouldReturnFiftyPercent_whenAllMenteesHalfDone() {
+        Mentee[] mentees = {
+                new Mentee("Артем", "Ростов-на-Дону", "backend", 6, 12),
+                new Mentee("Макс", "Москва", "frontend", 8, 16),
+        };
+        assertThat(tracker.averageProgressPercent(mentees)).isEqualTo(50.0);
+    }
+
+    @Test
+    void shouldReturnCorrectAverage_whenFractions() {
+        Mentee[] mentees = {
+                new Mentee("Иван", "Москва", "Backend", 5, 12),
+                new Mentee("Мария", "СПб", "Frontend", 8, 12),
+                new Mentee("Пётр", "Казань", "Fullstack", 12, 12)
+        };
+        double result = tracker.averageProgressPercent(mentees);
+        double expected = (5.0 / 12 + 8.0 / 12 + 12.0 / 12) * 100 / 3.0;
+        assertThat(result).isCloseTo(expected, offset(.1));
+    }
+
+    @Test
+    void shouldThrowException_whenMenteeListEmpty() {
+        Mentee[] empty = {};
+        assertThatThrownBy(() -> tracker.averageProgressPercent(empty))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("Пустой список");
+    }
+
+    @Test
+    void shouldBeBetweenZeroAndHundred_whenProgressExists() {
+        Mentee[] mentees = {
+                new Mentee("Иван", "Москва", "Backend", 3, 12),
+                new Mentee("Мария", "СПб", "Frontend", 9, 12)
+        };
+        double result = tracker.averageProgressPercent(mentees);
+        assertThat(result).isGreaterThan(0).isLessThanOrEqualTo(100);
     }
 }
