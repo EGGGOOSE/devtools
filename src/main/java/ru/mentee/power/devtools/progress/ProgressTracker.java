@@ -44,8 +44,8 @@ public class ProgressTracker {
             throw new IllegalArgumentException("Пустой список mentee");
         }
         double sum = 0;
-        for(Mentee mentee : mentees) {
-            sum += mentee.completedLessons()*100.0 / mentee.totalLessons();
+        for (Mentee mentee : mentees) {
+            sum += mentee.completedLessons() * 100.0 / mentee.totalLessons();
         }
         return sum / mentees.length;
     }
